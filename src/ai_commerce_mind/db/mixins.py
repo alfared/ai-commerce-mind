@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, Uuid, func
+from sqlalchemy import DateTime, Integer, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 
@@ -24,4 +24,12 @@ class TimestampMixin:
         nullable=False,
         server_default=func.now(),
         onupdate=func.now(),
+    )
+
+
+class VersionMixin:
+    version: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=1,
     )

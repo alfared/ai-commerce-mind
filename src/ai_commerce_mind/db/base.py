@@ -1,9 +1,13 @@
 from typing import Final
 
 from sqlalchemy import MetaData
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, declared_attr
 
-from ai_commerce_mind.db.mixins import TimestampMixin, UUIDPrimaryKeyMixin
+from ai_commerce_mind.db.mixins import (
+    TimestampMixin,
+    UUIDPrimaryKeyMixin,
+    VersionMixin,
+)
 
 NAMING_CONVENTION: Final[dict[str, str]] = {
     "ix": "ix_%(column_0_label)s",
@@ -25,6 +29,13 @@ class Base(DeclarativeBase):
 class BaseModel(
     UUIDPrimaryKeyMixin,
     TimestampMixin,
+    VersionMixin,
     Base,
 ):
     __abstract__ = True
+
+    @declared_attr.directive
+    def __mapper_args__(cls) -> dict[str, object]:
+        return {
+            "version_id_col": cls.version,
+        }
