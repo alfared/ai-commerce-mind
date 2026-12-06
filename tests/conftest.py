@@ -1,1 +1,3 @@
-import ai_commerce_mind.db.models  # noqa: F401
+from importlib import import_module
+
+import_module("ai_commerce_mind.db.models")
